@@ -16,9 +16,6 @@
 <meta property="og:description" content="Videos, social media and brand collaborations from creator Vishal Thapa.">
 <meta name="twitter:card" content="summary_large_image">
 <!-- EDIT: keep your existing favicon/logo links from the live site here, e.g. <link rel="icon" href="/favicon.ico"> and og:image -->
-  <!-- Favicon -->
-<link rel="icon" type="image/png" href="/favicon.png">
-<link rel="apple-touch-icon" href="/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:wght@400;500&display=swap">
@@ -377,6 +374,16 @@ var IG_REELS=[
   "https://www.instagram.com/reel/Df63uwDuQ-8/",
   "https://www.instagram.com/reel/DWxwiM8iQpu/",
 ];
+/* THUMBNAILS (manual): put image files in the images/ folder next to index.html.
+   Key = reel code / YouTube video ID, value = file path. Missing files are ignored safely. */
+var IG_THUMBS={
+  "Df63uwDuQ-8":"images/reel-1.jpg",
+  "DWxwiM8iQpu":"images/reel-2.jpg"
+};
+var YT_THUMBS={
+  // Optional. YouTube thumbnails load automatically; use this only to override one:
+  // "ka-GiPnfvRo":"images/yt-long-1.jpg",
+};
 var URLS={yt:"https://youtube.com/@vishu-paradise?si=VP6OgAkVXtBE3fhA",ig:"https://www.instagram.com/vishu.paradise?gwpx=dmMxd2Z2aG1sajEy",fb:"https://www.facebook.com/share/1Dy2bHnnWe/"};
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function empty(el,title,url,btn){el.innerHTML='<div class="empty"><h3>'+esc(title)+'</h3><a class="btn btn-gold" href="'+url+'" target="_blank" rel="noopener">'+esc(btn)+'</a></div>'}
@@ -393,7 +400,7 @@ function ytCards(el,list,cat){
   if(!items.length){empty(el,"Watch every "+cat.toLowerCase()+" on YouTube",URLS.yt,"Open YouTube channel");return}
   function draw(){el.innerHTML=items.map(function(v,i){
     var st=v.views!=null?'<p class="stats"><span>'+fmt(v.views)+' views</span>'+(v.likes!=null?'<span>'+fmt(v.likes)+' likes</span>':'')+'</p>':'';
-    return'<a class="vcard rv in" style="--i:'+i+'" href="https://www.youtube.com/'+(short?'shorts/':'watch?v=')+esc(v.id)+'" target="_blank" rel="noopener"><div class="thumb"><img src="https://i.ytimg.com/vi/'+esc(v.id)+'/hqdefault.jpg" alt="Thumbnail of '+esc(v.title)+'" loading="lazy" width="480" height="360" onerror="this.remove()"><span class="play" aria-hidden="true"></span></div><div class="vinfo"><small>'+esc(v.cat)+'</small><h3>'+esc(v.title)+'</h3>'+st+'</div></a>'}).join("")}
+    return'<a class="vcard rv in" style="--i:'+i+'" href="https://www.youtube.com/'+(short?'shorts/':'watch?v=')+esc(v.id)+'" target="_blank" rel="noopener"><div class="thumb"><img src="'+esc(YT_THUMBS[v.id]||"https://i.ytimg.com/vi/"+v.id+"/hqdefault.jpg")+'" alt="Thumbnail of '+esc(v.title)+'" loading="lazy" width="480" height="360" onerror="this.remove()"><span class="play" aria-hidden="true"></span></div><div class="vinfo"><small>'+esc(v.cat)+'</small><h3>'+esc(v.title)+'</h3>'+st+'</div></a>'}).join("")}
   draw();
   if(YT_API_KEY){
     fetch("https://www.googleapis.com/youtube/v3/videos?part=snippet,statistics&id="+items.map(function(v){return v.id}).join(",")+"&key="+encodeURIComponent(YT_API_KEY))
@@ -407,7 +414,7 @@ ytCards($("#yt-long"),YT_LONG,"Long video");
 ytCards($("#yt-short"),YT_SHORTS,"YouTube Short");
 
 /* Instagram reels / Facebook videos: tap to load the official embed (keeps the page fast) */
-function poster(u,kind){var m=u.match(/instagram\.com\/(?:reel|p|tv)\/([\w-]+)/);return kind==="ig"&&m?'<img src="https://www.instagram.com/reel/'+m[1]+'/media/?size=l" alt="Instagram reel thumbnail" loading="lazy" onerror="this.remove()">':""}
+function poster(u,kind){var m=u.match(/instagram\.com\/(?:reel|p|tv)\/([\w-]+)/),t=m&&IG_THUMBS[m[1]];return kind==="ig"&&t?'<img src="'+esc(t)+'" alt="Instagram reel thumbnail" loading="lazy" onerror="this.remove()">':""}
 function embeds(el,list,kind){
   var ok=list.filter(function(u){return kind==="ig"?/instagram\.com\/(?:reel|p|tv)\/[\w-]+/.test(u):/facebook\.com|fb\.watch/.test(u)});
   if(!ok.length){empty(el,kind==="ig"?"Watch my reels on Instagram":"Watch my videos on Facebook",URLS[kind],"Open "+(kind==="ig"?"Instagram":"Facebook"));return}
