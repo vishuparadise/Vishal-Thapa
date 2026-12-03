@@ -10,7 +10,7 @@
 <meta property="og:description" content="SEO, local SEO, Google My Business and performance marketing, plus an organically grown creator audience.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#FBFBF7">
-<link rel="icon" href="logo.png">
+<link rel="icon" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
@@ -47,7 +47,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 <!-- ============ 2. HEADER ============ -->
 <header id="header">
   <div class="wrap bar">
-    <a href="#top" class="logo"><img src="logo.png" alt="Vishu Paradise logo"> Vishal Thapa</a>
+    <a href="#top" class="logo"><img src="favicon.png" alt="Vishu Paradise logo"> Vishal Thapa</a>
     <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">Menu</button>
     <nav id="nav">
       <a href="#about">About</a><a href="#growth">Social growth</a><a href="#videos">Videos</a>
@@ -243,14 +243,18 @@ counters.observe(document.querySelector('.stats'));
     <div class="grid work">
       <article class="card reveal">
         <!-- TODO: replace this box with <img src="logo-digitalvishu.png" alt="Digital Vishu logo"> inside the div -->
-        <div class="wlogo">Logo</div>
+<div class="wlogo">
+    <img src="digitalvishu.png" alt="Digital Vishu Logo">
+</div>
         <h3>Digital Vishu</h3><p class="sub">My personal digital marketing agency</p>
         <p>I started Digital Vishu to offer SEO, local SEO and performance marketing to businesses, and I built its website myself.</p>
         <a class="link" href="https://digitalvishu.website" target="_blank" rel="noopener">digitalvishu.website</a>
       </article>
       <article class="card reveal">
         <!-- TODO: replace this box with <img src="logo-fitnesstemple.png" alt="Fitness Temple logo"> inside the div -->
-        <div class="wlogo">Logo</div>
+<div class="wlogo">
+  <img src="fitness%20gym%20logo.png" alt="Fitness Temple Logo">
+</div>
         <h3>Fitness Temple</h3><p class="sub">Client project for a gym</p>
         <p>I set up and optimized the gym's Google My Business profile, did its local SEO and built its website.</p>
         <span class="tag">Google My Business</span><span class="tag">Local SEO</span><span class="tag">Website</span><br>
@@ -258,7 +262,9 @@ counters.observe(document.querySelector('.stats'));
       </article>
       <article class="card reveal">
         <!-- TODO: replace this box with <img src="logo-skyrise.png" alt="SEO internship logo"> inside the div -->
-        <div class="wlogo">Logo</div>
+<div class="wlogo">
+  <img src="skyrise-journeys.png" alt="Skyrise Journeys Logo">
+</div>    
         <h3>SEO internship</h3><p class="sub">Skyrise Journey, 13 Aug 2026 to 13 Nov 2026</p>
         <p>I worked on three websites:</p>
         <p class="sites"><a href="https://www.airfareterminals.com/" target="_blank" rel="noopener">airfareterminals.com</a><a href="https://www.flyairlinesoffices.com/" target="_blank" rel="noopener">flyairlinesoffices.com</a><a href="https://www.airlinepolicyinfo.com/" target="_blank" rel="noopener">airlinepolicyinfo.com</a></p>
@@ -276,6 +282,21 @@ counters.observe(document.querySelector('.stats'));
 .link,.sites a{color:var(--olive);font-weight:700;border-bottom:2px solid var(--lime)}
 .sites{display:flex;flex-direction:column;gap:2px;align-items:flex-start}
 @media(max-width:900px){.work{grid-template-columns:1fr}}
+.wlogo {
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.wlogo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
 </style>
 
 <!-- ============ 8. SERVICES ============ -->
