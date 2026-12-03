@@ -363,15 +363,31 @@ counters.observe(document.querySelector('.stats'));
   <h3>Digital marketing</h3>
   <p>Tutedude, online</p>
 </a>
-      <a class="card cert" href="#certificates"><div class="ph">Certificate image</div><h3>Digital marketing</h3><p>Morzo Group, offline</p></a>
-      <a class="card cert" href="#certificates"><div class="ph">Certificate image</div><h3>Performance marketing</h3><p>Tutedude, online</p></a>
+<a class="card cert" href="morzo.pdf" target="_blank" rel="noopener">
+  <div class="ph">
+    <iframe src="morzo.pdf#toolbar=0&navpanes=0&scrollbar=0" title="Digital marketing certificate from Morzo Group"></iframe>
+  </div>
+  <h3>Digital marketing</h3>
+  <p>Morzo Group, offline</p>
+</a>
+      <a class="card cert" href="performance.pdf" target="_blank" rel="noopener">
+  <div class="ph">
+    <iframe src="performance.pdf#toolbar=0&navpanes=0&scrollbar=0" title="Performance marketing certificate from Tutedude"></iframe>
+  </div>
+  <h3>Performance marketing</h3>
+  <p>Tutedude, online</p>
+</a>
       <a class="card cert" href="skyrise.pdf" target="_blank" rel="noopener">
-  <div class="ph pdf">PDF<br>Click to view</div>
+  <div class="ph">
+    <iframe src="skyrise.pdf#toolbar=0&navpanes=0&scrollbar=0" title="Skyrise Journey SEO internship certificate"></iframe>
+  </div>
   <h3>SEO internship certificate</h3>
   <p>Skyrise Journey</p>
 </a>
 <a class="card cert" href="loe.pdf" target="_blank" rel="noopener">
-  <div class="ph pdf">PDF<br>Click to view</div>
+  <div class="ph">
+    <iframe src="loe.pdf#toolbar=0&navpanes=0&scrollbar=0" title="Skyrise Journey letter of experience"></iframe>
+  </div>
   <h3>Letter of experience</h3>
   <p>Skyrise Journey, SEO internship</p>
 </a>
@@ -479,6 +495,44 @@ footer{border-top:1px solid var(--line);padding:26px 0;font-size:15px;color:var(
 <script>
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+  <script>
+(function(){
+  var form=document.querySelector('form[action*="formsubmit.co"]');
+  if(!form){console.error('Contact form not found');return;}
+
+  var css=document.createElement('style');
+  css.textContent='.thanks{position:fixed;inset:0;z-index:100;background:rgba(23,25,22,.55);display:none;place-items:center;padding:20px}'
+   +'.thanks.show{display:grid}'
+   +'.thanks-box{background:#fff;border-radius:20px;padding:36px 30px;max-width:400px;text-align:center}'
+   +'.tick{width:64px;height:64px;margin:0 auto 16px;border-radius:50%;background:#B8F23F;color:#3F570F;font-size:32px;font-weight:800;display:grid;place-items:center}'
+   +'.thanks-box h3{font-size:24px;margin-bottom:8px}'
+   +'.thanks-box p{color:#586052;margin-bottom:22px}';
+  document.head.appendChild(css);
+
+  var pop=document.createElement('div');
+  pop.className='thanks';
+  pop.setAttribute('role','dialog');
+  pop.innerHTML='<div class="thanks-box"><div class="tick">&#10003;</div><h3>Message sent successfully</h3><p>Thank you for reaching out. I will get back to you soon.</p><button class="btn fill" type="button" data-close>Close</button></div>';
+  document.body.appendChild(pop);
+
+  var btn=form.querySelector('button[type=submit]');
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    btn.disabled=true;btn.textContent='Sending...';
+    fetch(form.action,{method:'POST',headers:{'Accept':'application/json'},body:new FormData(form)})
+      .then(function(r){return r.json()})
+      .then(function(d){
+        if(String(d.success)==='true'){form.reset();pop.classList.add('show')}
+        else{throw new Error('failed')}
+      })
+      .catch(function(){alert('Sorry, the message could not be sent. Please email vishalthapa8923@gmail.com directly.')})
+      .finally(function(){btn.disabled=false;btn.textContent='Send message'});
+  });
+
+  pop.addEventListener('click',function(e){if(e.target===pop||e.target.hasAttribute('data-close'))pop.classList.remove('show')});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')pop.classList.remove('show')});
+})();
 </script>
 </body>
 </html>
