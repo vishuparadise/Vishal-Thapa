@@ -525,14 +525,23 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
   var btn=form.querySelector('button[type=submit]');
   form.addEventListener('submit',function(e){
     e.preventDefault();
+    var data=new FormData(form);
+
+    // popup turant dikhao
+    pop.classList.add('show');
+    form.reset();
     btn.disabled=true;btn.textContent='Sending...';
-    fetch(form.action,{method:'POST',headers:{'Accept':'application/json'},body:new FormData(form)})
+
+    // background mein bhejo
+    fetch(form.action,{method:'POST',headers:{'Accept':'application/json'},body:data})
       .then(function(r){return r.json()})
       .then(function(d){
-        if(String(d.success)==='true'){form.reset();pop.classList.add('show')}
-        else{throw new Error('failed')}
+        if(String(d.success)!=='true'){throw new Error('failed')}
       })
-      .catch(function(){alert('Sorry, the message could not be sent. Please email vishalthapa8923@gmail.com directly.')})
+      .catch(function(){
+        pop.classList.remove('show');
+        alert('Sorry, the message could not be sent. Please email vishalthapa8923@gmail.com directly.');
+      })
       .finally(function(){btn.disabled=false;btn.textContent='Send message'});
   });
 
