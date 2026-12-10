@@ -59,7 +59,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
     <nav id="nav">
       <a href="#about">About</a><a href="#growth">Social growth</a><a href="#videos">Videos</a>
       <a href="#work">Marketing work</a><a href="#services">Services</a><a href="#journey">Journey</a>
-      <a href="#certificates">Certificates</a><a href="#contact" class="btn fill small">Hire me</a>
+      <a href="#certificates">Certificates</a><a href="#newsletter">Newsletter</a><a href="#contact" class="btn fill small">Hire me</a>
     </nav>
   </div>
 </header>
@@ -437,6 +437,64 @@ counters.observe(document.querySelector('.stats'));
 .collab h2{margin-bottom:8px}.collab p{color:#DDE8C0;max-width:560px}
 .collab .btn.fill{background:var(--lime);color:var(--ink);border-color:var(--lime)}
 .collab .btn.fill:hover{background:#fff;border-color:#fff}
+</style>
+
+  
+<!-- ============ NEWSLETTER ============ -->
+<section class="sec newsletter" id="newsletter">
+  <div class="wrap">
+    <div class="newsletter-heading reveal">
+      <span class="tag">STAY CONNECTED</span>
+      <h2>Join the Vishu Paradise Community</h2>
+      <p class="lead">Get the latest videos, behind-the-scenes moments, creator updates and exclusive news directly in your inbox.</p>
+    </div>
+
+    <div class="newsletter-frame reveal">
+      <iframe
+        src="https://d875a1b7.sibforms.com/v2/serve/MUIFAIOpuXVQzG-MUK41ddwTEMSobMmZyTYFmrepG8qxw-O6_E4Tu5gmaDhzPgtcYx3yu7R17gEz-a6IvtTYORBhd_dOuPMc9ORDp_ir-kQnMet29s2WhrDsCF4tfHg3Jalf_D0nv4cWftdjy1GPcRDlqtscLuqfNijIQjAsgT6DqqiwDbL_GrfvYYmneMgqfCKeUNEDEbPDIA0-Dg=="
+        title="Vishu Paradise Newsletter Signup"
+        loading="lazy"
+        width="100%"
+        height="560"
+        frameborder="0"
+        scrolling="auto">
+      </iframe>
+    </div>
+  </div>
+</section>
+
+<style>
+.newsletter {
+  background: var(--soft);
+}
+.newsletter-heading {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto 28px;
+}
+.newsletter-heading .lead {
+  margin: 14px auto 0;
+}
+.newsletter-frame {
+  max-width: 680px;
+  margin: 0 auto;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 12px 35px rgba(63,87,15,.08);
+}
+.newsletter-frame iframe {
+  display: block;
+  width: 100%;
+  min-height: 560px;
+  border: 0;
+}
+@media(max-width:600px) {
+  .newsletter-frame iframe {
+    min-height: 620px;
+  }
+}
 </style>
 
 <!-- ============ 12. CONTACT ============ -->
