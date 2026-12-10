@@ -59,7 +59,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
     <nav id="nav">
       <a href="#about">About</a><a href="#growth">Social growth</a><a href="#videos">Videos</a>
       <a href="#work">Marketing work</a><a href="#services">Services</a><a href="#journey">Journey</a>
-      <a href="#certificates">Certificates</a><a href="#newsletter">Newsletter</a><a href="#contact" class="btn fill small">Hire me</a>
+      <a href="#certificates">Certificates</a><a href="#contact" class="btn fill small">Hire me</a>
     </nav>
   </div>
 </header>
@@ -440,63 +440,6 @@ counters.observe(document.querySelector('.stats'));
 </style>
 
   
-<!-- ============ NEWSLETTER ============ -->
-<section class="sec newsletter" id="newsletter">
-  <div class="wrap">
-    <div class="newsletter-heading reveal">
-      <span class="tag">STAY CONNECTED</span>
-      <h2>Join the Vishu Paradise Community</h2>
-      <p class="lead">Get the latest videos, behind-the-scenes moments, creator updates and exclusive news directly in your inbox.</p>
-    </div>
-
-    <div class="newsletter-frame reveal">
-      <iframe
-        src="https://d875a1b7.sibforms.com/v2/serve/MUIFAIOpuXVQzG-MUK41ddwTEMSobMmZyTYFmrepG8qxw-O6_E4Tu5gmaDhzPgtcYx3yu7R17gEz-a6IvtTYORBhd_dOuPMc9ORDp_ir-kQnMet29s2WhrDsCF4tfHg3Jalf_D0nv4cWftdjy1GPcRDlqtscLuqfNijIQjAsgT6DqqiwDbL_GrfvYYmneMgqfCKeUNEDEbPDIA0-Dg=="
-        title="Vishu Paradise Newsletter Signup"
-        loading="lazy"
-        width="100%"
-        height="560"
-        frameborder="0"
-        scrolling="auto">
-      </iframe>
-    </div>
-  </div>
-</section>
-
-<style>
-.newsletter {
-  background: var(--soft);
-}
-.newsletter-heading {
-  text-align: center;
-  max-width: 700px;
-  margin: 0 auto 28px;
-}
-.newsletter-heading .lead {
-  margin: 14px auto 0;
-}
-.newsletter-frame {
-  max-width: 680px;
-  margin: 0 auto;
-  background: #fff;
-  border: 1px solid var(--line);
-  border-radius: 18px;
-  overflow: hidden;
-  box-shadow: 0 12px 35px rgba(63,87,15,.08);
-}
-.newsletter-frame iframe {
-  display: block;
-  width: 100%;
-  min-height: 560px;
-  border: 0;
-}
-@media(max-width:600px) {
-  .newsletter-frame iframe {
-    min-height: 620px;
-  }
-}
-</style>
-
 <!-- ============ 12. CONTACT ============ -->
 <section class="sec soft" id="contact">
   <div class="wrap contact-grid">
@@ -513,19 +456,53 @@ counters.observe(document.querySelector('.stats'));
         <a class="link" href="https://www.snapchat.com/@iamvishu762" target="_blank" rel="noopener">Snapchat</a></p>
       <!-- TODO (optional): add a WhatsApp link here: <a class="link" href="https://wa.me/91YOURNUMBER">WhatsApp</a> -->
     </div>
-<form class="card reveal" id="contactForm" action="https://formsubmit.co/ajax/vishalthapa8923@gmail.com" method="POST">
-   <input type="hidden" name="_subject" value="New message from your portfolio website">
-      <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
-      <div class="row">
-        <div class="f"><label for="fn">First name</label><input id="fn" name="first_name" autocomplete="given-name" required></div>
-        <div class="f"><label for="ln">Last name</label><input id="ln" name="last_name" autocomplete="family-name" required></div>
-      </div>
-      <div class="f"><label for="e">Email</label><input id="e" type="email" name="email" autocomplete="email" required></div>
-      <div class="f"><label for="w">WhatsApp number</label><input id="w" type="tel" name="whatsapp" autocomplete="tel" placeholder="+91 98765 43210" required></div>
-      <div class="f"><label for="g">Gender</label><select id="g" name="gender"><option value="">Select</option><option>Male</option><option>Female</option><option>Other</option><option>Prefer not to say</option></select></div>
-      <div class="f"><label for="m">Message</label><textarea id="m" name="message" rows="4" required></textarea></div>
-      <button class="btn fill" type="submit">Send message</button>
-    </form>
+
+<form class="card reveal" id="contactForm">
+  <div class="row">
+    <div class="f">
+      <label for="fn">First name</label>
+      <input id="fn" name="first_name" autocomplete="given-name" required>
+    </div>
+    <div class="f">
+      <label for="ln">Last name</label>
+      <input id="ln" name="last_name" autocomplete="family-name" required>
+    </div>
+  </div>
+
+  <div class="f">
+    <label for="e">Email</label>
+    <input id="e" type="email" name="email" autocomplete="email" required>
+  </div>
+
+  <div class="f">
+    <label for="w">WhatsApp number</label>
+    <input id="w" type="tel" name="whatsapp" autocomplete="tel"
+      placeholder="+91 98765 43210" required>
+  </div>
+
+  <div class="f">
+    <label for="g">Gender</label>
+    <select id="g" name="gender">
+      <option value="">Select</option>
+      <option>Male</option>
+      <option>Female</option>
+      <option>Other</option>
+      <option>Prefer not to say</option>
+    </select>
+  </div>
+
+  <div class="f">
+    <label for="m">Message</label>
+    <textarea id="m" name="message" rows="4" required></textarea>
+  </div>
+
+  <button class="btn fill" type="submit" id="submitBtn">
+    Send message
+  </button>
+
+  <p id="formStatus" role="status" aria-live="polite"></p>
+</form>
+
   </div>
 </section>
 <style>
@@ -606,6 +583,56 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
   pop.addEventListener('click',function(e){if(e.target===pop||e.target.hasAttribute('data-close'))pop.classList.remove('show')});
   document.addEventListener('keydown',function(e){if(e.key==='Escape')pop.classList.remove('show')});
 })();
+</script>
+  
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+<script>
+(function () {
+  emailjs.init({
+    publicKey: "K0LFALtjOfNJfrt-w"
+  });
+})();
+
+const form = document.getElementById("contactForm");
+
+form.addEventListener("submit", async function(event) {
+  event.preventDefault();
+
+  const button = document.getElementById("submitBtn");
+  const status = document.getElementById("formStatus");
+
+  button.disabled = true;
+  button.textContent = "Sending...";
+  status.textContent = "";
+
+  try {
+    await Promise.all([
+      emailjs.sendForm(
+        "service_vishu_paradise",
+        "template_lw4lxib",
+        form
+      ),
+      emailjs.sendForm(
+        "service_vishu_paradise",
+        "template_fq041cp",
+        form
+      )
+    ]);
+
+    status.textContent =
+      "Thank you! Your message has been sent successfully.";
+    form.reset();
+
+  } catch (error) {
+    console.error("EmailJS Error:", error);
+    status.textContent =
+      "Message could not be sent. Please try again.";
+  }
+
+  button.disabled = false;
+  button.textContent = "Send message";
+});
 </script>
 </body>
 </html>
